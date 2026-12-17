@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM64 cross-toolchain and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            gcc-aarch64-linux-gnu \
+            libc6-dev-arm64-cross \
+            qemu-user \
+            libegl-dev \
+            libgles-dev \
+            python3 \
+            curl \
+            tar
+
+      - name: Fetch cross-compilation headers
+        run: sh scripts/setup-deps.sh
+
+      - name: Cross-compile nsoload (ARM64 Cortex-A53)
+        run: make
+
+      - name: Run host, fixture, controller, AOC, and shader optimizer tests
+        run: SKIP_HOST_EGL=1 make test

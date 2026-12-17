@@ -1,0 +1,31 @@
+# Build outputs & generated local data
+out/
+game/
+sysroot/
+brick-mod*/
+rg34-mod*/
+
+# Third-party downloaded toolchains (keep bcdec.h)
+third_party/*
+!third_party/bcdec/
+!third_party/bcdec/bcdec.h
+
+# Proprietary game artifacts, keys, saves, captures
+*.img
+*.nso
+*.nsp
+*.nca
+*.keys
+*.d2s
+*.d2i
+*.ppm
+*.png
+*.raw
+*.tar.*
+*.deb
+
+# Python / build / OS noise
+__pycache__/
+*.pyc
+*.o
+.DS_Store
